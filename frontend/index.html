@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polyglot Notebook</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Polyglot Notebook</h1>
+        <div class="notebook">
+            <div class="cell">
+                <textarea id="code-editor" class="code-editor">### PYTHON
+import json
+
+print("Generating data from Python...")
+user_data = {"name": "Alex", "email": "alex@example.com", "items_purchased": 42}
+print(json.dumps(user_data))
+
+
+### JAVASCRIPT
+
+// The 'input' variable holds the data from Python.
+// Use log() to print to the output area.
+
+log("Hello from JavaScript!");
+log("Received data from Python:", input);
+
+const outputElement = document.getElementById('output');
+const newElement = document.createElement('div');
+newElement.style.marginTop = '10px';
+newElement.style.padding = '10px';
+newElement.style.border = '1px solid #007bff';
+newElement.style.borderRadius = '5px';
+newElement.innerHTML = `
+    <strong>User Details (rendered by JS)</strong><br>
+    Name: ${input.name}<br>
+    Email: ${input.email}
+`;
+outputElement.appendChild(newElement);
+</textarea>
+                <button id="run-button" class="run-button">Run</button>
+            </div>
+            <div class="output-area">
+                <h2>Output</h2>
+                <pre id="output"></pre>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
